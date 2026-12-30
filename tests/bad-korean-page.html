@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조판이 테스트 — 문제가 많은 페이지</title>
+<style>
+  @font-face {
+    font-family: "Jopani Fake Font";
+    src: url("fonts/does-not-exist.woff2") format("woff2");
+    /* font-display 없음 → FOIT(auto) */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 60px; background: #fff; color: #2b221b;
+    font-family: "Noto Sans CJK KR", sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; }
+  h1, h2, h3 { margin: 0 0 12px; }
+  p { margin: 0 0 22px; }
+  .eyebrow { font-size: 13px; color: #c45623; margin-bottom: 8px; }
+  .headline { font-family: "Jopani Fake Font", "Noto Sans CJK KR"; font-size: 44px; line-height: 1.2;
+    word-break: break-all; max-width: 1000px; margin-bottom: 20px; }
+  .lead { width: 300px; letter-spacing: 0.14em; margin-bottom: 30px; }
+  .demo-title { font-size: 20px; margin-top: 34px; letter-spacing: 0.06em; }
+  .br-single { max-width: 620px; }
+  .br-double { max-width: 620px; }
+  .orphan-char { width: 84px; word-break: keep-all; background: #faf5ec; padding: 8px; }
+  .orphan-word { width: 300px; word-break: keep-all; background: #faf5ec; padding: 8px; }
+  .wide-lines { width: 1100px; word-break: keep-all; margin-bottom: 26px; }
+  .tiny { font-size: 11px; margin-bottom: 10px; }
+  .smallbody { font-size: 13px; max-width: 420px; }
+  .low-contrast { width: 560px; background: #ffffff; border: 1px solid #eee; padding: 16px 18px; margin-bottom: 26px; }
+  .low-contrast p { margin: 0 0 10px; }
+  .overflow-demo { margin-bottom: 26px; }
+  .wide-banner { width: 560px; background: #f6efe2; padding: 16px; margin-bottom: 14px; }
+  .clipped { white-space: nowrap; overflow: hidden; width: 320px; background: #f6efe2; padding: 8px 10px; margin-bottom: 14px; }
+  .no-generic { font-family: "Noto Sans CJK KR"; max-width: 520px; }
+  .foot { font-size: 12px; color: #8e8176; }
+</style>
+</head>
+<body>
+  <p class="eyebrow">한글 조판 테스트 · 일부러 문제를 넣은 페이지</p>
+  <h1 class="headline">한국어 웹사이트의 조판 품질을 점검하는 페이지입니다</h1>
+
+  <h2 class="demo-title">① 단어 중간 줄바꿈과 ⑥ 자간</h2>
+  <p class="lead">우리는 매일 한국어 문장을 화면에 올리지만, 단어가 어디서 끊기는지는 거의 신경 쓰지 않습니다. 작은 간격 하나가 읽는 사람의 리듬을 바꾸기도 합니다.</p>
+
+  <h2 class="demo-title">② 불필요한 줄바꿈 태그</h2>
+  <p class="br-single">디자이너는 보통 데스크톱 화면만 보고 시안을 마감합니다. 그래서 모바일에서 줄이 어떻게 끊길지는 놓치기 쉽고, 작은 화면에서 제목과 본문이 어색하게 갈라지는 일이 자주 생깁니다.<br>그래서 납품 전에는 실제로 좁은 화면을 열어 줄바꿈을 꼭 확인해야 합니다.</p>
+  <p class="br-double">연락처：서울특별시 금천구 가산디지털1로 00<br><br>이메일：hello@example.com<br><br>상담 시간：평일 오전 10시부터 오후 6시까지 운영합니다.</p>
+
+  <h2 class="demo-title">③ 외톨이 줄</h2>
+  <p class="orphan-char">가나다라 마바사아 자차카타 파하가나 다라마바 사아자차 타</p>
+  <p class="orphan-word">가나다라 마바사아 자차카타 파하가나 다라마바 사아자차 카타파하 가나다라 마무리</p>
+
+  <h2 class="demo-title">⑥ 한 줄 길이</h2>
+  <p class="wide-lines">한국어 본문은 한 줄에 너무 많은 글자가 들어가면 눈이 다음 줄의 시작을 찾기 어려워집니다. 신문의 지면처럼 적당한 줄 길이를 유지하면 읽는 속도가 빨라지고 내용을 이해하기도 쉬워집니다. 웹에서는 화면 폭이 넓다고 해서 글줄까지 그대로 넓히면 안 되고, 본문 상자에 적절한 최대 폭을 주어야 합니다.</p>
+
+  <h2 class="demo-title">⑥ 글자 크기</h2>
+  <p class="tiny">이 문장은 11픽셀이라 획이 뭉개져요.</p>
+  <p class="smallbody">이 문단은 13픽셀이라 본문 기준 14픽셀보다 작아요. 읽는 사람의 눈이 조금 더 피곤해집니다.</p>
+
+  <h2 class="demo-title">⑦ 명도 대비</h2>
+  <div class="low-contrast">
+    <p style="color:#B9B2A9">이 문장은 아주 연한 회색이라 흰 배경에서 거의 보이지 않아요.</p>
+    <p style="color:#F5A623">이 문장은 주황색이라 흰 배경에서 대비가 부족해요.</p>
+    <p style="color:#8C8C8C">중간 회색 글씨도 기준에는 조금 모자라요.</p>
+  </div>
+
+  <h2 class="demo-title">⑤ 모바일 390px 넘침</h2>
+  <div class="overflow-demo">
+    <div class="wide-banner">이 배너는 폭이 560픽셀로 고정되어 있어서 390픽셀 화면에서는 오른쪽으로 넘쳐요.</div>
+    <p class="clipped">이 문장은 줄바꿈 없이 한 줄로 길게 이어져서 상자 밖으로 잘려 나가는 문장입니다.</p>
+  </div>
+
+  <h2 class="demo-title">④ 웹폰트 폴백</h2>
+  <p class="no-generic">이 문단은 글꼴 목록 끝에 기본 글꼴이 없어서 폴백이 불안정합니다.</p>
+
+  <p class="foot">조판이 테스트용 페이지 · good-korean-page.html 과 짝을 이룹니다.</p>
+</body>
+</html>
