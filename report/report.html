@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조판이 검수 리포트</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="#FAF3E8"/>
+          <rect x="7" y="7" width="34" height="34" rx="11" fill="#E2703A"/>
+          <ellipse cx="19" cy="21.5" rx="3.1" ry="4.2" fill="#FFF8EE"/>
+          <ellipse cx="29" cy="21.5" rx="3.1" ry="4.2" fill="#FFF8EE"/>
+          <circle cx="19.6" cy="22.6" r="1.5" fill="#3A2418"/>
+          <circle cx="29.6" cy="22.6" r="1.5" fill="#3A2418"/>
+          <path d="M20 29.5 Q24 33 28 29.5" stroke="#FFF8EE" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>조판이 검수 리포트</span>
+      </div>
+      <div class="toolbar-actions">
+        <span class="toolbar-hint">인쇄 대화상자에서 “PDF로 저장”을 고르면 A4 PDF가 돼요</span>
+        <button id="printBtn" type="button">인쇄 / PDF로 저장</button>
+      </div>
+    </div>
+  </div>
+  <main id="sheet" class="sheet-wrap"></main>
+  <script src="report.js"></script>
+</body>
+</html>
