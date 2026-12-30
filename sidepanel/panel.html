@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조판이 — 한글 조판 검사</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mascot" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="#FAF3E8"/>
+          <rect x="7" y="7" width="34" height="34" rx="11" fill="#E2703A"/>
+          <ellipse cx="19" cy="21.5" rx="3.1" ry="4.2" fill="#FFF8EE"/>
+          <ellipse cx="29" cy="21.5" rx="3.1" ry="4.2" fill="#FFF8EE"/>
+          <circle cx="19.6" cy="22.6" r="1.5" fill="#3A2418"/>
+          <circle cx="29.6" cy="22.6" r="1.5" fill="#3A2418"/>
+          <ellipse cx="15.2" cy="29" rx="2.2" ry="1.2" fill="#F6A478"/>
+          <ellipse cx="32.8" cy="29" rx="2.2" ry="1.2" fill="#F6A478"/>
+          <path d="M20 29.5 Q24 33 28 29.5" stroke="#FFF8EE" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">조판이</span>
+          <span class="brand-sub">한글 조판·접근성 검사</span>
+        </div>
+      </div>
+      <button id="planChip" class="plan-chip" type="button" title="플랜 보기">무료</button>
+    </header>
+
+    <section class="scan-card" aria-label="검사">
+      <button id="scanBtn" class="btn-scan" type="button">
+        <svg class="ic-scan" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
+          <path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M10.5 7.6v5.8M7.6 10.5h5.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span id="scanBtnLabel">현재 페이지 검사</span>
+      </button>
+      <p class="scan-sub" id="scanSub">가입 없이 1클릭 · 페이지 내용은 이 기기 밖으로 나가지 않아요</p>
+      <div class="usage">
+        <span class="usage-dot" aria-hidden="true"></span>
+        <span id="usageText">오늘 무료 3회 중 3회 남음</span>
+      </div>
+    </section>
+
+    <main id="content" class="content" aria-live="polite"></main>
+
+    <footer class="footnote">
+      <span>조판이 v0.1.0 · 로컬 검사</span>
+      <span class="footnote-sep">·</span>
+      <span>jopani.app (준비 중)</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="panel.js"></script>
+</body>
+</html>
