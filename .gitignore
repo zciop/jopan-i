@@ -3,3 +3,4 @@ tests/results/
 .browser-libs-extra/
 __pycache__/
 *.pyc
+tests/results-v02/
