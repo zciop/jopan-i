@@ -276,6 +276,94 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .limit-card h3 { margin: 8px 0 5px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
 .limit-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
 
+/* ---------- v0.2: 점수 추이(트렌드) ---------- */
+.trend-line {
+  display: flex; align-items: center; gap: 8px; margin-top: 12px;
+  padding: 9px 12px; border-radius: 14px; background: #F7F1E6; font-size: 12px; color: var(--ink-2);
+}
+.trend-line.up { background: var(--sage-soft); color: #33572F; }
+.trend-line.down { background: var(--red-soft); color: #8C3520; }
+.trend-badge {
+  flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.75); font-variant-numeric: tabular-nums;
+}
+.trend-badge.up { color: #2F6134; }
+.trend-badge.down { color: var(--red); }
+.trend-badge.first { color: var(--muted); }
+.trend-text { min-width: 0; }
+
+/* ---------- v0.2: 이력 카드 ---------- */
+.history-card { padding: 16px 16px 14px; }
+.h-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.h-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
+.h-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.h-empty { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.h-stats { display: flex; gap: 6px; margin-top: 11px; flex-wrap: wrap; }
+.h-stat {
+  font-size: 11.5px; color: var(--muted); background: #F7F1E6; border-radius: 999px; padding: 5px 10px;
+  display: inline-flex; align-items: baseline; gap: 4px;
+}
+.h-stat b { font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.spark { display: block; width: 100%; height: 58px; margin-top: 10px; overflow: visible; }
+.spark-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.spark-area { fill: rgba(226, 112, 58, .12); stroke: none; }
+.spark-dot { fill: #FFFDF9; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.spark-last { fill: var(--accent); stroke: #FFFDF9; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.spark-empty { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+.h-rules { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.h-rule { display: inline-flex; align-items: baseline; gap: 3px; background: #F7F1E6; border-radius: 999px; padding: 3px 9px; color: var(--ink-2); }
+.h-rule b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.h-rule b.up { color: var(--sage); }
+.h-rule b.down { color: var(--red); }
+.h-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.h-row {
+  display: grid; grid-template-columns: 20px 58px 1fr auto auto; align-items: center; gap: 7px;
+  padding: 7px 6px; border-radius: 11px; font-size: 11.5px; color: var(--ink-2);
+}
+.h-row:nth-child(odd) { background: #FBF6EC; }
+.h-idx { color: var(--muted); font-variant-numeric: tabular-nums; }
+.h-when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.h-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-score { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.h-delta { font-weight: 800; font-variant-numeric: tabular-nums; }
+.h-delta.up { color: var(--sage); }
+.h-delta.down { color: var(--red); }
+.h-delta.same, .h-delta.first { color: var(--muted); font-weight: 600; }
+.h-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; }
+.link-btn.danger { color: var(--red); }
+.h-more { margin-top: 8px; }
+
+/* ---------- v0.2: 화이트라벨 카드 ---------- */
+.wl-card { padding: 16px 16px 14px; }
+.wl-card .pro-tag { font-size: 10.5px; font-weight: 800; background: var(--accent-soft); color: var(--accent-deep); padding: 2px 8px; border-radius: 999px; }
+.wl-state { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #F1E8DA; color: var(--muted); }
+.wl-state.on { background: var(--sage-soft); color: #2F6134; }
+.wl-help { margin: 7px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.wl-locked-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.55; display: flex; gap: 7px; }
+.wl-card .btn-soft { margin-top: 11px; }
+.wl-preview { margin-top: 11px; padding: 12px; border-radius: 16px; background: #F6EFE3; }
+.wl-paper {
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 9px;
+  box-shadow: 0 2px 8px rgba(122,82,40,.06);
+}
+.wl-paper-head { display: flex; align-items: center; gap: 7px; }
+.wl-mono {
+  width: 22px; height: 22px; border-radius: 7px; background: var(--accent); color: #FFF9F2;
+  font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.wl-paper-name { font-size: 11.5px; font-weight: 800; color: var(--ink); }
+.wl-paper-line { height: 5px; border-radius: 3px; background: #F0E6D6; margin-top: 7px; }
+.wl-paper-line.short { width: 62%; }
+.wl-paper-foot { margin-top: 9px; font-size: 9.5px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 6px; }
+.wl-fields { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.wl-field { display: flex; flex-direction: column; gap: 4px; }
+.wl-field > span { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.wl-field > span i { font-style: normal; font-weight: 600; color: var(--muted); font-size: 10.5px; }
+.wl-field .license-input { width: 100%; font-family: var(--font); letter-spacing: -0.01em; }
+.wl-check { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+.wl-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.wl-actions { display: flex; gap: 8px; margin-top: 12px; }
+
 /* toast */
 .toast {
   position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 14px);
