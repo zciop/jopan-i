@@ -1,0 +1,6 @@
+tests/results/
+tests/results-v02/
+.browser-libs/
+.browser-libs-extra/
+__pycache__/
+*.pyc

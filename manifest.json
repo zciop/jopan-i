@@ -2,10 +2,15 @@
   "manifest_version": 3,
   "name": "한글 조판 검사기 — 조판이",
   "short_name": "조판이",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "지금 보고 있는 한국어 웹페이지를 실제 렌더링 그대로 검사해 단어 중간 줄바꿈·외톨이·웹폰트·390px 넘침·명도 대비를 점수와 CSS 한 줄 수정안, A4 리포트로 보여 줘요.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
   "host_permissions": [],
   "action": {
     "default_title": "조판이 — 이 페이지 검사",
