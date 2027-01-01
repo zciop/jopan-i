@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""조판이 (Jopan-i) v0.1.0 — 전체 검증 스크립트.
+"""조판이 (Jopan-i) v0.2.0 — 전체 검증 스크립트 (v0.1 42스텝 회귀 + Polar 라이선스 mock 모드).
 
 실행:
     python3 work/jopan-i/tests/verify.py
@@ -44,6 +44,9 @@ _LIBS = [
     ROOT / ".browser-libs-extra" / "lib/x86_64-linux-gnu",
     ROOT / ".browser-libs" / "usr/lib/x86_64-linux-gnu",
     ROOT / ".browser-libs" / "lib/x86_64-linux-gnu",
+    # 빌드 폴더에서 돌릴 때: 워크스페이스 공용 라이브러리
+    ROOT.parent.parent.parent / ".browser-libs" / "usr/lib/x86_64-linux-gnu",
+    ROOT.parent.parent.parent / ".browser-libs" / "lib/x86_64-linux-gnu",
 ]
 if any(p.exists() for p in _LIBS):
     cur = os.environ.get("LD_LIBRARY_PATH", "")
@@ -137,6 +140,12 @@ def prepare_test_ext(port: int) -> pathlib.Path:
     # (배포용 work/jopan-i/manifest.json 에는 host_permissions 가 없다.)
     m["host_permissions"] = [f"http://127.0.0.1:{port}/*"]
     (ext / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 테스트 전용: 라이선스 모드를 mock 으로 (배포 파일은 polar 그대로 — Polar 서버 호출 없이 키 형식만 확인)
+    (ext / "sidepanel" / "license-config.js").write_text(
+        "window.JOPANI_LICENSE_CONFIG={mode:'mock',apiBase:'https://api.polar.sh',organizationId:'',benefitId:'',"
+        "keyPrefix:'JOPA',activationLabel:'조판이 Chrome 확장',conditions:{app:'jopan-i',major_version:'1'},"
+        "offlineGraceDays:7,revalidateAfterHours:24,requestTimeoutMs:6000,maxDevicesHint:2};\n",
+        encoding="utf-8")
     return ext
 
 
@@ -417,7 +426,7 @@ def write_summary(engine_out, e2e_ok):
     bad, good = engine_out["bad"], engine_out["good"]
     passed = sum(1 for s in steps if s["ok"])
     lines = []
-    lines.append("# 조판이 (Jopan-i) v0.1.0 검증 요약\n")
+    lines.append("# 조판이 (Jopan-i) v0.2.0 검증 요약 (v0.1 회귀)\n")
     lines.append(f"- 일시: {datetime.now().isoformat(timespec='seconds')}")
     lines.append(f"- 결과: **{passed}/{len(steps)} 통과** ({'PASS' if passed == len(steps) else 'FAIL'})\n")
     lines.append("## 7룰 실측 — bad vs good (실제 Chromium 렌더, 1280×900)\n")
