@@ -121,11 +121,11 @@ footer a{color:var(--ink-2)}
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Chrome 확장 · 사이드 패널 · v0.1.0</p>
+      <p class="eyebrow">Chrome 확장 · 사이드 패널 · v0.2.0</p>
       <h1>한글 화면, 납품 전에<br>한 번 더 살펴보세요.</h1>
       <p class="lead">조판이는 지금 보고 있는 <strong>한국어 웹페이지를 실제로 렌더링된 그대로</strong> 검사해서, 디자인 리뷰에서 놓치기 쉬운 조판·접근성 문제를 <strong>점수와 CSS 한 줄 수정안, A4 리포트</strong>로 정리해 주는 크롬 사이드 패널 확장입니다. 가입도, 로그인도, 서버 업로드도 없어요.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/zciop/jopan-i/releases/latest/download/jopan-i-v0.1.0.zip">v0.1.0 내려받기 (zip)</a>
+        <a class="btn btn-primary" href="https://github.com/zciop/jopan-i/releases/latest/download/jopan-i-v0.2.0.zip">v0.2.0 내려받기 (zip)</a>
         <a class="btn btn-soft" href="https://github.com/zciop/jopan-i">GitHub 저장소 보기</a>
       </div>
       <p class="hero-note">Chrome 116 이상 · 개발자 모드 설치 · 외부 네트워크 요청 0건</p>
@@ -145,6 +145,23 @@ footer a{color:var(--ink-2)}
       </ul>
     </section>
 
+    <section id="new">
+      <h2>v0.2.0에서 새로 생긴 것</h2>
+      <p class="sub">검사 결과를 한 번 보고 끝내지 않고, 같은 페이지의 점수 변화와 납품용 리포트까지 이어서 챙깁니다.</p>
+      <div class="split">
+        <div class="mini">
+          <span class="badge">무료</span>
+          <h3>30일 검사 이력 · 점수 추이</h3>
+          <p>검사할 때마다 점수가 이 기기에만 쌓여요(최근 30일 · 최대 100건). 같은 페이지의 직전 검사와 비교한 ▲▼ 변화량, 30일 스파크라인, 룰별 감점 요약, CSV 복사, 이력 지우기까지 들어 있어요. 서버로 보내지 않습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="badge warm">Pro</span>
+          <h3>화이트라벨 A4 리포트</h3>
+          <p>에이전시명·로고 텍스트·담당자 연락처·한 줄 메모를 넣으면 고객에게 바로 보낼 수 있는 워터마크 없는 A4 리포트가 나가요. 엔진 표기(조판이 엔진 v0.2.0)는 켜고 끌 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="how">
       <h2>이렇게 써요</h2>
       <p class="sub">검사할 페이지에서 툴바의 조판이 아이콘을 누르고, 버튼 한 번.</p>
@@ -161,7 +178,7 @@ footer a{color:var(--ink-2)}
       <h2>설치 (개발자 모드)</h2>
       <p class="sub">아직 Chrome 웹 스토어에는 올라가 있지 않아요. 릴리스의 zip 파일로 바로 설치할 수 있습니다.</p>
       <ol class="steps">
-        <li><span class="step-n">1</span><span><b>zip 내려받기 · 압축 풀기</b><a href="https://github.com/zciop/jopan-i/releases/latest/download/jopan-i-v0.1.0.zip">jopan-i-v0.1.0.zip</a>을 받아 빈 폴더에 압축을 풀어요. (<code>manifest.json</code>이 폴더 맨 위에 있어야 해요)</span></li>
+        <li><span class="step-n">1</span><span><b>zip 내려받기 · 압축 풀기</b><a href="https://github.com/zciop/jopan-i/releases/latest/download/jopan-i-v0.2.0.zip">jopan-i-v0.2.0.zip</a>을 받아 빈 폴더에 압축을 풀어요. (<code>manifest.json</code>이 폴더 맨 위에 있어야 해요)</span></li>
         <li><span class="step-n">2</span><span><b>확장 관리 페이지 열기</b>Chrome 주소창에 <code>chrome://extensions</code>를 입력하고, 오른쪽 위 <b>개발자 모드</b>를 켜요.</span></li>
         <li><span class="step-n">3</span><span><b>압축해제된 확장 프로그램 로드</b>압축을 푼 폴더를 선택해요.</span></li>
         <li><span class="step-n">4</span><span><b>검사하기</b>아무 웹페이지에서 툴바의 조판이 아이콘을 눌러 패널을 열고 <b>현재 페이지 검사</b>를 눌러요.</span></li>
@@ -184,13 +201,13 @@ footer a{color:var(--ink-2)}
         </div>
         <div class="mini">
           <span class="badge warm">무료 / Pro</span>
-          <h3>무료는 하루 3회</h3>
-          <p>무료: 하루 3회 검사·상위 5개 이슈·워터마크 리포트. Pro(₩4,900/월, 출시 예정): 무제한 검사·전체 이슈·CSS 수정안·워터마크 없는 리포트.</p>
+          <h3>무료는 하루 3회 + 30일 이력</h3>
+          <p>무료: 하루 3회 검사·상위 5개 이슈·워터마크 리포트·최근 30일 검사 이력과 점수 추이. Pro(₩4,900/월, 출시 예정): 무제한 검사·전체 이슈·CSS 수정안·워터마크 없는 리포트·화이트라벨 A4 리포트.</p>
         </div>
         <div class="mini">
-          <span class="badge warm">v0.1.0 안내</span>
-          <h3>결제 연동은 아직 목업</h3>
-          <p>라이선스 키는 형식만 로컬에서 확인합니다(체험 키 <code>JOPA-DEMO-2026-JOPN</code>). 실제 결제·서버 호출은 없어요.</p>
+          <span class="badge warm">v0.2.0 안내</span>
+          <h3>Pro 라이선스는 Polar로 확인</h3>
+          <p>검사 데이터는 여전히 이 기기 밖으로 나가지 않아요. Pro 키는 라이선스 서버(Polar)로 확인하며, 판매 설정 전에는 키 등록이 잠겨 있고 무료 기능은 그대로 동작합니다.</p>
         </div>
       </div>
     </section>
@@ -198,7 +215,7 @@ footer a{color:var(--ink-2)}
 
   <footer>
     <div class="bar">
-      <span>조판이 (Jopan-i) v0.1.0 · MIT License © 2026 zciop</span>
+      <span>조판이 (Jopan-i) v0.2.0 · MIT License © 2026 zciop</span>
       <span><a href="https://github.com/zciop/jopan-i">GitHub</a> · <a href="https://github.com/zciop/jopan-i/releases">Releases</a> · <a href="https://github.com/zciop/jopan-i/blob/main/README.md">README</a></span>
     </div>
   </footer>
