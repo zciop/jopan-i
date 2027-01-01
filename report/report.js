@@ -53,6 +53,9 @@
     const report = data.report;
     const totals = data.totals;
     const pro = !!data.pro;
+    const brand = data.brand || { whitelabel: false, agency: '조판이', monogram: '조', contact: '', note: '', showEngine: true, title: '조판이 검수 리포트', sub: '한글 조판·접근성 검사' };
+    const previous = data.previous || null;
+    const hist = data.history || null;
     const sheet = document.getElementById('sheet');
     const counts = totals.counts || report.counts || { error: 0, warn: 0, info: 0 };
     const perRule = report.perRule || {};
@@ -61,7 +64,33 @@
     const color = scoreColor(totals.score);
     const zero = totals.total === 0;
 
-    document.title = `조판이 리포트 — ${title}`;
+    document.title = `${brand.title || '조판이 리포트'} — ${title}`;
+
+    // 화면 상단바도 화이트라벨 이름을 따른다(인쇄에서는 숨김).
+    const tName = document.getElementById('toolbarName');
+    const tMono = document.getElementById('toolbarMono');
+    const tMark = document.getElementById('toolbarMark');
+    if (tName) tName.textContent = brand.title || '조판이 검수 리포트';
+    if (brand.whitelabel) {
+      if (tMark) tMark.style.display = 'none';
+      if (tMono) { tMono.textContent = brand.monogram || ''; tMono.hidden = false; }
+    }
+
+    const brandMark = brand.whitelabel
+      ? `<span class="r-mono">${esc(brand.monogram || '')}</span>`
+      : MASCOT;
+    const deltaLine = previous && previous.delta != null
+      ? `<div class="r-delta ${previous.delta > 0 ? 'up' : previous.delta < 0 ? 'down' : 'same'}">이전 검사 ${previous.score}점 대비 <b>${previous.delta > 0 ? '▲' + previous.delta : previous.delta < 0 ? '▼' + Math.abs(previous.delta) : '±0'}</b> · ${esc(fmtDateTime(new Date(previous.at).toISOString()))}</div>`
+      : '';
+    const historyLine = hist && hist.count > 1
+      ? `최근 30일 ${hist.count}회 검사 · 평균 ${hist.avg}점 (최고 ${hist.best} · 최저 ${hist.worst})`
+      : '';
+    const brandFoot = brand.whitelabel
+      ? `${esc(brand.agency)}${brand.contact ? ' · ' + esc(brand.contact) : ''}${brand.note ? ' · ' + esc(brand.note) : ''}`
+      : '조판이로 검사함';
+    const engineCredit = brand.whitelabel && brand.showEngine
+      ? `<div class="r-engine">조판이 엔진 v${esc(report.version || '0.2.0')} · jopani.app</div>`
+      : '';
 
     const ruleRows = (report.rules || []).map((r) => {
       const pr = perRule[r.id] || { error: 0, warn: 0, info: 0, total: 0 };
@@ -104,10 +133,10 @@
         ${pro ? '' : '<div class="r-watermark">조판이 무료 리포트</div>'}
         <header class="r-head">
           <div class="r-brand">
-            ${MASCOT}
+            ${brandMark}
             <div>
-              <div class="r-brand-name">조판이 검수 리포트</div>
-              <div class="r-brand-sub">한글 조판·접근성 검사 · Jopan-i v${esc(report.version || '0.1.0')}</div>
+              <div class="r-brand-name">${esc(brand.title || '조판이 검수 리포트')}</div>
+              <div class="r-brand-sub">${esc(brand.sub || '한글 조판·접근성 검사')} · v${esc(report.version || '0.2.0')}</div>
             </div>
           </div>
           <div class="r-head-right">
@@ -140,6 +169,8 @@
               웹폰트 로딩·폴백, 모바일 390px 넘침, 줄 길이·자간·글자 크기, KWCAG 2.2 명도 대비.
             </div>
             <div class="r-meta-line">요소 ${report.elementsScanned}개 · 검사 ${(report.elapsedMs / 1000).toFixed(1)}초 · 뷰포트 ${report.viewport ? report.viewport.width + '×' + report.viewport.height : '-'} · 룰 ${(report.rules || []).length}개</div>
+            ${deltaLine}
+            ${historyLine ? `<div class="r-history">${esc(historyLine)}</div>` : ''}
           </div>
         </div>
 
@@ -158,8 +189,8 @@
         ${freeNote}
 
         <footer class="r-footer">
-          <div class="r-footer-brand">${MASCOT}<span>조판이로 검사함</span></div>
-          <div>페이지 내용은 기기 밖으로 보내지 않고 이 브라우저 안에서 검사·생성했어요 · jopani.app (준비 중)</div>
+          <div class="r-footer-brand">${brandMark}<span>${brandFoot}</span></div>
+          <div class="r-footer-right">페이지 내용은 기기 밖으로 보내지 않고 이 브라우저 안에서 검사·생성했어요${brand.whitelabel ? '' : ' · jopani.app (준비 중)'}${engineCredit}</div>
         </footer>
       </div>`;
   }
