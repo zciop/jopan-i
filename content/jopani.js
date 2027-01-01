@@ -1,5 +1,5 @@
 /*!
- * 조판이 (Jopan-i) v0.1.0 — content script + real-render Korean typesetting & a11y inspection engine.
+ * 조판이 (Jopan-i) v0.2.0 — content script + real-render Korean typesetting & a11y inspection engine.
  * Zero dependencies. Runs only inside the inspected tab; nothing is sent anywhere.
  *
  * Rules (7):
@@ -17,7 +17,7 @@
   'use strict';
   if (window.__jopani) return;
 
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
 
   const RULES = [
     { id: 'word-break', no: 1, label: '단어 중간 줄바꿈', hint: '한글이 음절 사이에서 끊긴 곳' },
